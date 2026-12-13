@@ -1,0 +1,88 @@
+# ==========================================
+#  DistrictSMP - konfiguracja
+#  Po zmianach wpisz /smpadmin reload
+# ==========================================
+
+lifesteal:
+  # Ile serc ma nowy gracz (10 = normalne 10 serc)
+  start-hearts: 10
+  # Maksymalna liczba serc
+  max-hearts: 20
+  # Ile serc dostaje gracz po wskrzeszeniu (/smpadmin ozyw)
+  revive-hearts: 3
+  # Czy gracz traci serce przy smierci NIE od gracza (lawa, upadek, moby)
+  lose-heart-on-natural-death: false
+  # Co sie dzieje po utracie ostatniego serca:
+  #   BAN       - gracz nie moze wejsc na serwer do czasu wskrzeszenia
+  #   SPECTATOR - gracz zostaje widzem
+  elimination-mode: BAN
+  # Ochrona przed farmieniem: zabicie tego samego gracza ponownie w ciagu
+  # tylu minut nie zabiera serca i nie liczy sie do rankingu (0 = wylaczone)
+  anti-farm-minutes: 10
+
+districts:
+  max-members: 6
+  name-min-length: 3
+  name-max-length: 12
+  # Ile sekund wazne jest zaproszenie
+  invite-expire-seconds: 120
+  # false = czlonkowie jednego dystryktu nie zadaja sobie obrazen
+  friendly-fire: false
+
+king:
+  # Minimalna liczba zabojstw, zeby zostac Krolem
+  min-kills: 1
+  # Poziom efektu Sily (1 = Sila I)
+  strength-level: 1
+  # Zaklecia na krolewskiej zbroi (nazwy z Minecrafta)
+  armor-enchantments:
+    protection: 4
+
+heads:
+  # Kiedy wypada glowa gracza:
+  #   PVP    - tylko gdy zabije go inny gracz
+  #   ALWAYS - przy kazdej smierci
+  #   OFF    - nigdy
+  drop: PVP
+
+# Legendarne bronie - kazda istnieje tylko w JEDNYM egzemplarzu na serwerze.
+# Daje je administrator: /smpadmin daj <wlocznia|miecz|kilof|mace> <gracz>
+weapons:
+  # false = legendarnych broni nie mozna chowac do skrzyn, enderchesta, shulkerow itd.
+  allow-in-containers: false
+
+  # Wlocznia Burzy (trojzab): trafienie rzutem = piorun + obrazenia + Spowolnienie
+  wlocznia:
+    cooldown-seconds: 12
+    # Dodatkowe obrazenia od pioruna (2 = 1 serce)
+    lightning-damage: 4.0
+    slowness-seconds: 3
+    # Zasieg ataku wrecz (+2 kratki) i szybkosc ataku (wiecej = szybciej)
+    reach-bonus: 2.0
+    attack-speed-bonus: 0.4
+    enchantments:
+      sharpness: 6
+      loyalty: 3
+      impaling: 5
+
+  # Miecz Endu: prawy przycisk = rzut perla
+  miecz:
+    cooldown-seconds: 60
+    enchantments:
+      sharpness: 6
+      looting: 3
+
+  # Kilof Zyl: kopie cala zyle rudy, dropy leca prosto do ekwipunku
+  kilof:
+    # Maksymalna liczba blokow rudy wykopanych naraz
+    max-blocks: 48
+    enchantments:
+      efficiency: 5
+      fortune: 5
+
+  # Mace Wichru: prawy przycisk = wind charge
+  mace:
+    cooldown-seconds: 1.5
+    enchantments:
+      density: 5
+      wind_burst: 3

@@ -1,0 +1,44 @@
+name: DistrictSMP
+version: '${project.version}'
+main: pl.districtsmp.DistrictSMP
+api-version: '1.21'
+description: Dystrykty, Lifesteal, Korona Zabojstw i legendarne mace
+author: DistrictSMP
+
+commands:
+  dystrykt:
+    description: System dystryktow
+    aliases: [d, district]
+    usage: /dystrykt pomoc
+  dc:
+    description: Czat dystryktu
+    usage: /dc <wiadomosc>
+  kills:
+    description: Liczba zabojstw gracza
+    aliases: [zabojstwa]
+    usage: /kills [gracz]
+  topkills:
+    description: Ranking zabojstw
+    aliases: [topzabojstwa, ranking]
+    usage: /topkills
+  king:
+    description: Aktualny Krol SMP
+    aliases: [krol]
+    usage: /king
+  serca:
+    description: Liczba serc gracza
+    aliases: [hearts]
+    usage: /serca [gracz]
+  legendy:
+    description: Legendarne bronie i ich craftingi
+    aliases: [bronie]
+    usage: /legendy
+  smpadmin:
+    description: Komendy administracyjne DistrictSMP
+    permission: districtsmp.admin
+    usage: /smpadmin pomoc
+
+permissions:
+  districtsmp.admin:
+    description: Dostep do /smpadmin
+    default: op
